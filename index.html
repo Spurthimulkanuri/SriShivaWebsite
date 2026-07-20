@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Shiva — Kirana &amp; Textiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#131110; --ivory:#f3ede2; --ivory-dim:rgba(243,237,226,.62);
+  --gold:#c79a49; --gold2:#e3bd72; --rust:#7c3b2e; --line:rgba(243,237,226,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1240px;margin:0 auto;padding:0 6vw;}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);font-weight:400;}
+.rule{width:44px;height:1px;background:var(--gold);margin:18px 0;}
+
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:999;width:0%;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:30px 6vw;mix-blend-mode:difference;}
+.logo{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;letter-spacing:.02em;}
+.menu-toggle{background:none;border:none;color:var(--ivory);font-family:'Jost';font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:10px;}
+.menu-toggle .bar{width:26px;height:1px;background:var(--ivory);display:block;transition:.3s;}
+
+.overlay-nav{position:fixed;inset:0;background:var(--bg);z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  clip-path:circle(0% at 92% 5%);transition:clip-path .7s cubic-bezier(.7,0,.2,1);}
+.overlay-nav.open{clip-path:circle(150% at 92% 5%);}
+.overlay-nav a{font-family:'Fraunces',serif;font-style:italic;font-size:2.4rem;color:var(--ivory);opacity:.75;transition:.3s;}
+.overlay-nav a:hover{opacity:1;color:var(--gold2);}
+.overlay-close{position:absolute;top:32px;right:6vw;background:none;border:none;color:var(--ivory);font-size:1.6rem;cursor:pointer;}
+
+.hero{height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:-8%;z-index:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.35) 0%,rgba(10,9,8,.55) 55%,rgba(10,9,8,.94) 100%);z-index:1;}
+.hero-inner{position:relative;z-index:2;padding:0 6vw 8vh;width:100%;}
+.hero h1{font-size:clamp(3.2rem,9vw,7.2rem);line-height:.96;font-weight:600;}
+.hero h1 span{display:block;overflow:hidden;}
+.hero h1 i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1);}
+.hero.loaded h1 i{transform:translateY(0);}
+.hero-sub{max-width:420px;margin-top:22px;color:var(--ivory-dim);font-size:1rem;line-height:1.7;opacity:0;transform:translateY(16px);transition:opacity .8s ease .5s, transform .8s ease .5s;}
+.hero.loaded .hero-sub{opacity:1;transform:translateY(0);}
+.scroll-cue{position:absolute;bottom:36px;right:6vw;z-index:2;display:flex;align-items:center;gap:12px;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ivory-dim);}
+.scroll-cue .ln{width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent);animation:cue 2s ease-in-out infinite;}
+@keyframes cue{0%,100%{opacity:.3}50%{opacity:1}}
+
+.statement{min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:14vh 0;}
+.statement p{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.5;max-width:900px;color:var(--ivory-dim);}
+.statement .w{opacity:.15;transition:opacity .05s linear;}
+.statement .w.lit{opacity:1;color:var(--ivory);}
+
+.biz{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;}
+.biz-bg{position:absolute;inset:0;z-index:0;}
+.biz-bg img{width:100%;height:120%;object-fit:cover;will-change:transform;}
+.biz::after{content:'';position:absolute;inset:0;z-index:1;}
+.biz.left::after{background:linear-gradient(90deg,rgba(10,9,8,.92) 0%,rgba(10,9,8,.55) 42%,rgba(10,9,8,.15) 70%);}
+.biz.right::after{background:linear-gradient(270deg,rgba(10,9,8,.92) 0%,rgba(10,9,8,.55) 42%,rgba(10,9,8,.15) 70%);}
+.biz-content{position:relative;z-index:2;width:100%;padding:0 6vw;}
+.biz.left .biz-content{max-width:520px;}
+.biz.right .biz-content{max-width:520px;margin-left:auto;text-align:right;}
+.biz.right .rule{margin-left:auto;}
+.biz-content h2{font-size:clamp(2.4rem,5vw,4rem);font-weight:600;line-height:1.05;margin:14px 0 20px;}
+.biz-content p{color:var(--ivory-dim);font-size:1rem;line-height:1.75;margin-bottom:28px;max-width:440px;}
+.biz.right .biz-content p{margin-left:auto;}
+.tag-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px;}
+.biz.right .tag-row{justify-content:flex-end;}
+.tag-row span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:7px 14px;border-radius:2px;color:var(--ivory-dim);}
+.cta-line{display:inline-flex;align-items:center;gap:12px;font-size:.82rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold2);position:relative;}
+.cta-line::after{content:'';width:36px;height:1px;background:var(--gold2);transition:width .3s;}
+.cta-line:hover::after{width:56px;}
+
+.cats{padding:16vh 0;}
+.cats-head{margin-bottom:8vh;}
+.cats-head h2{font-size:clamp(2.2rem,4.4vw,3.4rem);font-weight:600;margin-top:14px;max-width:560px;}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);}
+.cat-cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:38px 26px;transition:background .35s;position:relative;overflow:hidden;}
+.cat-cell:hover{background:rgba(199,154,73,.06);}
+.cat-num{font-size:.72rem;color:var(--gold);letter-spacing:.1em;}
+.cat-cell h4{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:1.25rem;margin:14px 0 6px;}
+.cat-cell p{font-size:.82rem;color:var(--ivory-dim);}
+
+.about-banner{position:relative;min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.about-bg{position:absolute;inset:0;z-index:0;}
+.about-bg img{width:100%;height:130%;object-fit:cover;}
+.about-banner::after{content:'';position:absolute;inset:0;background:rgba(10,9,8,.72);z-index:1;}
+.about-inner{position:relative;z-index:2;padding:0 8vw;}
+.about-inner h3{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:500;font-style:italic;line-height:1.5;max-width:780px;margin:18px auto 40px;}
+.stat-row{display:flex;gap:70px;justify-content:center;flex-wrap:wrap;}
+.stat-row .num{font-family:'Fraunces',serif;font-size:2.6rem;color:var(--gold2);font-weight:600;}
+.stat-row .lbl{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ivory-dim);margin-top:6px;}
+
+.contact{padding:16vh 0;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:8vh;}
+.field{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:6px;}
+.field label{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-dim);margin-bottom:8px;}
+.field input,.field textarea{width:100%;background:transparent;border:none;color:var(--ivory);font-family:'Jost';font-size:1rem;outline:none;resize:none;}
+.field input::placeholder,.field textarea::placeholder{color:rgba(243,237,226,.3);}
+.submit-btn{margin-top:28px;background:none;border:1px solid var(--gold);color:var(--gold2);padding:15px 38px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.3s;}
+.submit-btn:hover{background:var(--gold);color:#12100c;}
+.info-block .row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);}
+.info-block .row .k{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-dim);min-width:110px;}
+.info-block .row .v{font-size:.98rem;}
+.map-box{margin-top:26px;height:220px;border:1px solid var(--line);}
+.map-box iframe{width:100%;height:100%;border:0;filter:invert(90%) hue-rotate(180deg) contrast(85%);}
+
+footer{border-top:1px solid var(--line);padding:44px 0 30px;}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.foot-inner .logo{font-size:1.1rem;}
+.foot-social{display:flex;gap:22px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;}
+.foot-copy{margin-top:22px;font-size:.7rem;color:var(--ivory-dim);text-align:center;}
+
+.wa-float{position:fixed;bottom:28px;right:28px;width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;z-index:150;box-shadow:0 10px 26px rgba(199,154,73,.4);font-size:1.4rem;color:#12100c;transition:.3s;}
+.wa-float:hover{transform:scale(1.1);}
+
+[data-reveal]{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease;}
+[data-reveal].in{opacity:1;transform:translateY(0);}
+
+@media(max-width:860px){
+  .biz-content, .biz.right .biz-content{max-width:100%;text-align:left;margin-left:0;}
+  .biz.right .tag-row, .biz.right .rule{justify-content:flex-start;margin-left:0;}
+  .biz.right .biz-content p{margin-left:0;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-grid{grid-template-columns:1fr;gap:40px;}
+  .stat-row{gap:36px;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="logo">Sri Shiva</div>
+  <button class="menu-toggle" id="menuBtn"><span class="bar"></span>Menu</button>
+</nav>
+
+<div class="overlay-nav" id="overlayNav">
+  <button class="overlay-close" id="closeBtn">&times;</button>
+  <a href="#kirana">Kirana</a>
+  <a href="#textiles">Textiles</a>
+  <a href="#categories">Categories</a>
+  <a href="#about">Our Story</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="heroSec">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1600&auto=format&fit=crop" alt="Sri Shiva store"></div>
+  <div class="hero-inner">
+    <h1><span><i>Trusted daily.</i></span><span><i>Woven timeless.</i></span></h1>
+    <p class="hero-sub">Sri Shiva brings together two crafts under one roof — everyday groceries for the home, and fine textiles for life's moments.</p>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="ln"></span></div>
+</section>
+
+<section class="statement">
+  <p id="statementText">Two trades. One name people have trusted for years — groceries stocked with care every morning, fabrics chosen the way a family chooses what matters.</p>
+</section>
+
+<section class="biz left" id="kirana">
+  <div class="biz-bg" data-parallax><img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?q=80&w=1600&auto=format&fit=crop" alt="Kirana grocery aisle"></div>
+  <div class="biz-content" data-reveal>
+    <div class="eyebrow">01 — Kirana Store</div>
+    <div class="rule"></div>
+    <h2>Daily<br>Essentials</h2>
+    <p>Grains, spices, dairy and household staples — restocked every morning so your kitchen is never short.</p>
+    <div class="tag-row"><span>Grains</span><span>Spices</span><span>Dairy</span><span>Home Care</span></div>
+    <a href="#contact" class="cta-line">Order groceries</a>
+  </div>
+</section>
+
+<section class="biz right" id="textiles">
+  <div class="biz-bg" data-parallax><img src="https://images.unsplash.com/photo-1524404794194-16bae22718c0?q=80&w=1600&auto=format&fit=crop" alt="Folded colourful textiles"></div>
+  <div class="biz-content" data-reveal>
+    <div class="eyebrow">02 — Textiles Shop</div>
+    <div class="rule"></div>
+    <h2>Fabrics &amp;<br>Sarees</h2>
+    <p>Handpicked sarees, cotton and silk fabrics, with in-house tailoring for a fit made just for you.</p>
+    <div class="tag-row"><span>Sarees</span><span>Silk</span><span>Cotton</span><span>Tailoring</span></div>
+    <a href="#contact" class="cta-line">Visit collection</a>
+  </div>
+</section>
+
+<section class="cats" id="categories">
+  <div class="wrap">
+    <div class="cats-head" data-reveal>
+      <div class="eyebrow">What we stock</div>
+      <h2>Every aisle, every yard —<br>chosen with care.</h2>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-cell" data-reveal><div class="cat-num">01</div><h4>Grains &amp; Pulses</h4><p>Rice, dal, atta &amp; more</p></div>
+      <div class="cat-cell" data-reveal><div class="cat-num">02</div><h4>Spices &amp; Masalas</h4><p>Ground fresh, daily</p></div>
+      <div class="cat-cell" data-reveal><div class="cat-num">03</div><h4>Dairy &amp; Beverages</h4><p>Milk, curd, juices</p></div>
+      <div class="cat-cell" data-reveal><div class="cat-num">04</div><h4>Home Care</h4><p>Trusted daily brands</p></div>
+      <div class="cat-cell" data-reveal><div class="cat-num">05</div><h4>Sarees &amp; Suits</h4><p>Cotton, silk, georgette</p></div>
+      <div class="cat-cell" data-reveal><div class="cat-num">06</div><h4>Tailoring</h4><p>Custom stitching on-site</p></div>
+      <div class="cat-cell" data-reveal><div class="cat-num">07</div><h4>Ready-mades</h4><p>Men's &amp; kids wear</p></div>
+      <div class="cat-cell" data-reveal><div class="cat-num">08</div><h4>Home Furnishing</h4><p>Bedsheets &amp; curtains</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-banner" id="about">
+  <div class="about-bg" data-parallax><img src="https://images.unsplash.com/photo-1601056639638-c53c50e13ead?q=80&w=1600&auto=format&fit=crop" alt="Textile detail"></div>
+  <div class="about-inner">
+    <div class="eyebrow">Our story</div>
+    <h3 data-reveal>What began as a small counter has grown into two trusted shops — same family, same promise of honest prices and genuine quality.</h3>
+    <div class="stat-row" data-reveal>
+      <div><div class="num">10+</div><div class="lbl">Years Serving</div></div>
+      <div><div class="num">500+</div><div class="lbl">Products Stocked</div></div>
+      <div><div class="num">1000+</div><div class="lbl">Families Served</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div data-reveal>
+      <div class="eyebrow">Get in touch</div>
+      <h2 class="serif" style="font-size:clamp(2rem,4vw,3rem);font-weight:600;margin-top:14px;">Visit or reach out</h2>
+    </div>
+    <div class="contact-grid">
+      <form data-reveal onsubmit="event.preventDefault();alert('Thank you — we will get back to you soon.');">
+        <div class="field"><label>Name</label><input type="text" required placeholder="Your name"></div>
+        <div class="field"><label>Phone</label><input type="tel" required placeholder="Your phone number"></div>
+        <div class="field"><label>Message</label><textarea rows="2" placeholder="How can we help?"></textarea></div>
+        <button class="submit-btn" type="submit">Send Message</button>
+      </form>
+      <div class="info-block" data-reveal>
+        <div class="row"><div class="k">Location</div><div class="v">Rajanukunte, Bengaluru, Karnataka</div></div>
+        <div class="row"><div class="k">Phone</div><div class="v">+91 98765 43210</div></div>
+        <div class="row"><div class="k">Hours</div><div class="v">Open Daily · 8:00 AM – 9:30 PM</div></div>
+        <div class="map-box"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=77.55%2C13.13%2C77.65%2C13.20&layer=mapnik" loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="logo">Sri Shiva</div>
+      <div class="foot-social"><a href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">Facebook</a></div>
+    </div>
+    <div class="foot-copy">© 2026 Sri Shiva Kirana &amp; Textiles. All rights reserved.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919876543210" target="_blank" aria-label="WhatsApp">💬</a>
+
+<script>
+const menuBtn=document.getElementById('menuBtn'),overlayNav=document.getElementById('overlayNav'),closeBtn=document.getElementById('closeBtn');
+menuBtn.onclick=()=>overlayNav.classList.add('open');
+closeBtn.onclick=()=>overlayNav.classList.remove('open');
+overlayNav.querySelectorAll('a').forEach(a=>a.onclick=()=>overlayNav.classList.remove('open'));
+
+requestAnimationFrame(()=>document.getElementById('heroSec').classList.add('loaded'));
+
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=pct+'%';
+});
+
+const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.15});
+document.querySelectorAll('[data-reveal]').forEach(el=>revealObs.observe(el));
+
+const parallaxEls=document.querySelectorAll('[data-parallax]');
+window.addEventListener('scroll',()=>{
+  parallaxEls.forEach(el=>{
+    const r=el.getBoundingClientRect();
+    const offset=r.top*0.18;
+    el.style.transform=`translateY(${offset*-1}px)`;
+  });
+},{passive:true});
+
+const stEl=document.getElementById('statementText');
+const words=stEl.textContent.trim().split(' ');
+stEl.innerHTML=words.map(w=>`<span class="w">${w}</span>`).join(' ');
+const wordSpans=stEl.querySelectorAll('.w');
+const stObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      wordSpans.forEach((s,i)=>setTimeout(()=>s.classList.add('lit'),i*35));
+      stObs.disconnect();
+    }
+  });
+},{threshold:.4});
+stObs.observe(stEl);
+</script>
+</body>
+</html>
